@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>{{ evento.nombre }}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="detalle-evento-contenedor">
+        <header class="detalle-evento-header">
+            <h1>{{ evento.nombre }}</h1>
+
+            <nav class="detalle-evento-nav">
+                <a href="{{ url_for('mostrar_eventos') }}" class="boton-enlace">Volver a eventos</a>
+                <a href="{{ url_for('cerrar_sesion') }}" class="boton-enlace">Cerrar sesión</a>
+            </nav>
+        </header>
+        {% with mensajes = get_flashed_messages(category_filter=["evento", "exito"]) %}
+            {% if mensajes %}
+                <section class="mensajes-evento">
+                    {% for mensaje in mensajes %}
+                        <p>{{ mensaje }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        <section class="detalle-evento-card">
+           
+            <div class="detalle-evento-fila">
+                <h2>Ubicación</h2>
+                <p>{{ evento.ubicacion }}</p>
+            </div>
+
+            <div class="detalle-evento-fila">
+                <h2>Fecha</h2>
+                <p>{{ evento.fecha }}</p>
+            </div>
+
+            <div class="detalle-evento-fila">
+                <h2>Publicado por</h2>
+                <p>{{ evento.publicado_por }}</p>
+            </div>
+
+            <div class="detalle-evento-fila">
+                <h2>Detalles</h2>
+                <p class="detalle-evento-texto">{{ evento.detalles }}</p>
+            </div>
+        </section>
+
+        <section class="acciones-evento-detalle">
+            {% if evento.usuario_id == session["usuario_id"] %}
+                <a href="{{ url_for('editar_evento',evento_id=evento.id) }}"
+                class="boton-principal">Editar evento</a>
+
+                <form action="{{ url_for('eliminar_evento',evento_id=evento.id) }}"
+                    method="POST" class="form-eliminar" 
+                    onsubmit="return confirm('¿Estás segura de eliminar este evento?');">
+
+                    <button type="submit"class="boton-eliminar">Eliminar evento</button>
+
+                </form>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

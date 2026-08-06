@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="eventos-contenedor">
+        <!-- ENCABEZADO -->
+        <header class="eventos-header">
+            
+            <h1> Bienvenida, {{ usuario.nombre }} </h1>
+
+            <nav class="eventos-navegacion">
+
+                <a href="/eventos/nuevo" class="boton-enlace"> Crear evento</a>
+                <a href="{{ url_for('cerrar_sesion') }}" class="boton-enlace">Cerrar sesión</a>
+
+            </nav>
+
+        </header>
+        <!-- MENSAJES DE ÉXITO -->
+        {% with mensajes = get_flashed_messages(category_filter=["exito"]) %}
+            {% if mensajes %}
+                <section class="mensajes-exito">
+                    {% for mensaje in mensajes %}
+                        <p>{{ mensaje }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <!-- MENSAJES DE ERROR -->
+        {% with mensajes = get_flashed_messages(category_filter=["evento"]) %}
+            {% if mensajes %}
+                <section class="mensajes-error">
+                    {% for mensaje in mensajes %}
+                        <p>{{ mensaje }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <!-- TABLA DE EVENTOS -->
+        <section class="tabla-contenedor">
+            <table class="tabla-eventos">
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Ubicación</th>
+                        <th>Fecha</th>
+                        <th>Publicado por</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for evento in eventos %}
+                        <tr>
+                            <td>{{ evento.nombre }}</td>
+                            <td>{{ evento.ubicacion }}</td>
+                            <td>{{ evento.fecha }}</td>
+                            <td>{{ evento.publicado_por }} </td>
+                            <td class="acciones-evento">
+                                <!-- TODOS PUEDEN VER -->
+                                <a href="/eventos/{{ evento.id }}" class="accion-link">Ver </a>
+
+                                <!-- SOLO EL CREADOR PUEDE EDITAR O BORRAR -->
+                                {% if evento.usuario_id == session["usuario_id"] %}
+                                    <a href="/eventos/{{ evento.id }}/editar" class="accion-link">Editar</a>
+
+                                    <form action="/eventos/{{ evento.id }}/eliminar" method="POST" class="form-eliminar" onsubmit="return confirm('¿Estás segura de eliminar este evento?');">
+                                        <button type="submit" class="boton-eliminar"> Borrar </button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="sin-eventos"> Todavía no hay eventos registrados. </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

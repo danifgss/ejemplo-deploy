@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro e inicio de sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="contenedor">
+       
+        <!-- FORMULARIO DE REGISTRO -->
+        <section>
+
+            <h1>Registrarse</h1>
+        <!-- Mensajes de validación del registro -->
+            {% with mensajes = get_flashed_messages(
+                category_filter=["registro"]) %}
+                {% if mensajes %}
+                    <div class="mensajes-error">
+                        {% for mensaje in mensajes %}
+                            <p class="mensaje-error">
+                                {{ mensaje }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="/crear" method="POST" class="grid-form tarjeta">
+                <label for="registro-nombre">Nombre:</label>
+                <input type="text" name="nombre" id="registro-nombre" required>
+
+                <label for="registro-apellido">Apellido:</label>
+                <input type="text" name="apellido" id="registro-apellido" required>
+
+                <label for="registro-email"> Email:</label>
+                <input type="email" name="email" id="registro-email" required>
+
+                <label for="registro-contrasena">Contraseña:</label>
+                <input type="password" name="contrasena" id="registro-contrasena" minlength="8" required>
+
+                <label for="confirmar-contrasena">Confirmar contraseña:</label>
+                <input type="password" name="confirmar_contrasena" id="confirmar-contrasena" minlength="8" required>
+
+                <button type="submit">Registrar</button>
+
+            </form>
+
+        </section>
+
+        <!-- FORMULARIO DE LOGIN -->
+
+        <section>
+
+            <h1>Iniciar sesión</h1>
+            <!-- Mensajes de validación del login -->
+            {% with mensajes = get_flashed_messages(category_filter=["login"]) %}
+                {% if mensajes %}
+                    <div class="mensajes-error">
+                        {% for mensaje in mensajes %}
+                            <p class="mensaje-error">
+                                {{ mensaje }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="POST" class="grid-form tarjeta">
+
+                <label for="login-email">Email:</label>
+                <input type="email" name="email" id="login-email" required>
+
+                <label for="login-contrasena">Contraseña:</label>
+                <input type="password" name="contrasena" id="login-contrasena"required>
+
+                <button type="submit">Iniciar sesión</button>
+            </form>
+            
+        </section>
+    </main>
+</body>
+</html>
